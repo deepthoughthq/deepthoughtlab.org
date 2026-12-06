@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Deep Thought Lab · Weekly question</title>
+    <link>https://deepthoughtlab.org/</link>
+    <atom:link href="https://deepthoughtlab.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Deep Thought Lab is an independent lab that studies the practice of asking better questions. One question every Monday, open experiments, and free tools.</description>
+    <language>en</language>
+    <item>
+      <title>Q01. What question am I living inside right now?</title>
+      <link>https://deepthoughtlab.org/questions/01/</link>
+      <guid isPermaLink="true">https://deepthoughtlab.org/questions/01/</guid>
+      <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
+      <description>We ask ourselves questions all day, and most of them run on autoplay: the same few questions, repeated, without our noticing that we are asking them.</description>
+    </item>
+  </channel>
+</rss>

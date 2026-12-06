@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Engine · Deep Thought Lab</title>
+<meta name="description" content="Score any question from 1 to 10 against eight criteria, then rewrite it. A free self-check tool from Deep Thought Lab. Nothing you type leaves your browser.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://deepthoughtlab.org/engine/">
+<link rel="alternate" hreflang="en" href="https://deepthoughtlab.org/engine/">
+<link rel="alternate" hreflang="ko" href="https://deepthoughtlab.org/ko/engine/">
+<link rel="alternate" hreflang="x-default" href="https://deepthoughtlab.org/engine/">
+<link rel="alternate" type="application/rss+xml" title="Deep Thought Lab · Weekly question" href="https://deepthoughtlab.org/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Thought Lab">
+<meta property="og:title" content="Question Engine · Deep Thought Lab">
+<meta property="og:description" content="Score any question from 1 to 10 against eight criteria, then rewrite it. A free self-check tool from Deep Thought Lab. Nothing you type leaves your browser.">
+<meta property="og:url" content="https://deepthoughtlab.org/engine/">
+<meta property="og:image" content="https://deepthoughtlab.org/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1514" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/newsreader/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-l-now="This week" data-l-next="Upcoming" data-l-past="Asked" data-l-published="Published" data-l-starts="First question" data-l-count="Question {n} of 42" data-l-open="Open the question card" data-l-list="See it in the syllabus">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../" aria-label="Deep Thought Lab"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.5a7.5 7.5 0 1 1 7.5 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="22" r="1.6" fill="currentColor"/></svg><span>Deep Thought Lab</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-nav-toggle>
+      <svg class="bars" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 5l12 12M17 5 5 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list"><li><a class="nav__link" href="../questions/">Questions</a></li><li><a class="nav__link" href="../engine/" aria-current="page">Engine</a></li><li><a class="nav__link" href="../diary/">Diary</a></li><li><a class="nav__link" href="../experiments/">Experiments</a></li><li><a class="nav__link" href="../about/">About</a></li></ul>
+      <a class="nav__lang" href="../ko/engine/" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Tool · v0, self-check edition</p>
+    <h1 class="page-head__title">Question Engine</h1>
+    <p class="page-head__lead">A scoring sheet for questions. Write one down, check it against eight criteria, and see what it scores from 1 to 10. Then rewrite it and score it again.</p>
+    <div class="page-head__meta"><span class="badge badge--plain">Free</span><span class="badge badge--plain">Runs in your browser</span><span class="badge badge--plain">Nothing is sent anywhere</span></div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="container">
+    <div class="engine" data-engine data-verdict-empty="Write a question to begin." data-verdict-low="A question that closes doors. Rewrite it." data-verdict-mid="A workable question. One rewrite will lift it." data-verdict-high="A strong question. Worth sitting with." data-verdict-top="A question worth living inside for a while." data-hint-statement="This reads as a statement. End it with a question mark before you score it." data-hint-why="It starts from “why”. Try the first move: from why to how." data-hint-closed="This looks like a yes-or-no question. Check the first trap." data-hint-absolute="Words like “always”, “never” or “only me” often hide a limit. Try the third move.">
+      <div>
+        <div class="step" data-step="1">
+          <div class="step__head"><span class="step__n">01</span><h2 class="step__title">Write your question</h2></div><p class="step__hint">The one you keep coming back to. Write it the way you actually say it to yourself.</p>
+          <textarea class="field" rows="2" data-engine-input placeholder="Why am I always behind?" aria-label="Write your question"></textarea>
+          <div class="hints" data-hints aria-live="polite"></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step__head"><span class="step__n">02</span><h2 class="step__title">Check the eight criteria</h2></div><p class="step__hint">Tick each one your question really meets. Be strict. Each adds a point.</p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Clear purpose</span><span class="check__d">It is obvious what this question is for.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Within my control</span><span class="check__d">It focuses on what I can influence, not on what I cannot.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Depth</span><span class="check__d">It makes me think past the first, surface answer.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">New angle</span><span class="check__d">It opens a view I have not been using.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Wider possibilities</span><span class="check__d">It expands the options instead of narrowing them.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Concrete</span><span class="check__d">It can lead to a specific answer I could act on.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Growth, not blame</span><span class="check__d">It points toward growth rather than criticism.</span></span></label>
+            <label class="check"><input type="checkbox" data-criterion><span><span class="check__t">Forward</span><span class="check__d">It admits what is hard, and still moves toward what can be built.</span></span></label>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step__head"><span class="step__n">03</span><h2 class="step__title">Check for three traps</h2></div><p class="step__hint">Each trap costs a point.</p>
+          <div class="checks">
+            <label class="check check--trap"><input type="checkbox" data-trap><span><span class="check__t">Closed</span><span class="check__d">It can be answered with a yes or a no.</span></span></label>
+            <label class="check check--trap"><input type="checkbox" data-trap><span><span class="check__t">Comparing or blaming</span><span class="check__d">It measures me against someone, or looks for someone at fault.</span></span></label>
+            <label class="check check--trap"><input type="checkbox" data-trap><span><span class="check__t">Leading</span><span class="check__d">The answer I want is already built into it.</span></span></label>
+          </div>
+        </div>
+        <div class="step" data-step="4" style="border-bottom:0">
+          <div class="step__head"><span class="step__n">04</span><h2 class="step__title">Rewrite it</h2></div><p class="step__hint">Use one of the three moves, then score the new version.</p>
+          <div class="rewrites">
+            <div class="rw"><span class="rw__k">From why to how</span><div class="rw__row"><input class="field" type="text" data-rewrite placeholder="How can I …?" aria-label="From why to how"><button class="btn btn--ghost btn--small" type="button" data-rewrite-go>Score this version</button></div></div>
+            <div class="rw"><span class="rw__k">From problem to solution</span><div class="rw__row"><input class="field" type="text" data-rewrite placeholder="What would it take to …?" aria-label="From problem to solution"><button class="btn btn--ghost btn--small" type="button" data-rewrite-go>Score this version</button></div></div>
+            <div class="rw"><span class="rw__k">From limit to possibility</span><div class="rw__row"><input class="field" type="text" data-rewrite placeholder="What have I not tried …?" aria-label="From limit to possibility"><button class="btn btn--ghost btn--small" type="button" data-rewrite-go>Score this version</button></div></div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel">
+        <p class="panel__label">Score</p>
+        <div class="panel__score" aria-live="polite"><span class="panel__num" data-score>2</span><span class="panel__den">/ 10</span></div>
+        <div class="meter" data-meter aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="panel__verdict" data-verdict>Write a question to begin.</p>
+        <p class="panel__q" data-echo hidden></p>
+        <p class="panel__how">Every question starts at 2. Each criterion adds 1 and each trap takes 1 away. The lowest score is 1, the highest is 10.</p>
+        <p style="margin-top:16px"><button class="btn btn--primary btn--small" type="button" data-keep>Save to my list</button></p>
+        <div class="history">
+          <div class="history__head"><span class="panel__label">My questions</span><button class="textbtn" type="button" data-history-clear hidden>Clear</button></div>
+          <p class="history__empty" data-history-empty>Saved questions appear here. They are stored in this browser only.</p>
+          <ul class="history__list" data-history></ul>
+        </div>
+      </aside>
+    </div>
+    <p class="note"><strong>About this version.</strong> The eight criteria come from the lab’s source text. In v0 you are the judge, which is part of the training. An AI-assisted version is being prepared as Experiment E2, which asks a simple thing: does a machine score a question the way three people do?</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand" href="../"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.5a7.5 7.5 0 1 1 7.5 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="22" r="1.6" fill="currentColor"/></svg><span>Deep Thought Lab</span></a>
+        <p class="site-footer__tag">An independent lab for the practice of asking better questions.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="../questions/">Questions</a></li>
+          <li><a href="../engine/">Engine</a></li>
+          <li><a href="../diary/">Diary</a></li>
+          <li><a href="../experiments/">Experiments</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lab</h3>
+        <ul>
+          <li><a href="../about/">Charter</a></li>
+          <li><a href="../about/#privacy">Privacy</a></li>
+          <li><a href="../feed.xml">RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@deepthoughtlab.org">hello@deepthoughtlab.org</a></li>
+          <li><a href="../ko/engine/" lang="ko" hreflang="ko">한국어</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom"><span>© 2026 Deep Thought Lab</span><span>Free to read. No ads. No tracking.</span></div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/engine.js" defer></script>
+</body>
+</html>

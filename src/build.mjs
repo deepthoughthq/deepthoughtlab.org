@@ -19,6 +19,9 @@ const EMAIL = 'hello@deepthoughtlab.org';
 const BASE_PATH = process.env.BASE_PATH || '/';
 // PREVIEW=1 keeps a preview copy (for example on github.io) out of search engines.
 const PREVIEW = process.env.PREVIEW === '1';
+// Languages to publish. English only for now; the Korean pack (content/ko.mjs) is kept for later: LANGS=en,ko
+const LANGS = (process.env.LANGS || 'en').split(',').map((s) => s.trim()).filter((l) => l === 'en' || l === 'ko');
+const MULTI = LANGS.length > 1;
 
 const L = { en, ko };
 const questions = JSON.parse(fs.readFileSync(path.join(SRC, 'content', 'questions.json'), 'utf8'));
@@ -98,7 +101,7 @@ function layout({ lang, sub, title, description, main, scripts = [], ogType = 'w
     .join('');
   const jsonld =
     sub === ''
-      ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Deep Thought Lab', alternateName: '딥소트 랩', url: SITE_URL + '/', email: EMAIL, description: en.site.description })}</script>`
+      ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Deep Thought Lab', url: SITE_URL + '/', email: EMAIL, description: en.site.description })}</script>`
       : '';
 
   return `<!doctype html>
@@ -109,10 +112,10 @@ function layout({ lang, sub, title, description, main, scripts = [], ogType = 'w
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">${PREVIEW ? '\n<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${abs(here)}">
-<link rel="alternate" hreflang="en" href="${abs(sub)}">
+${MULTI ? `<link rel="alternate" hreflang="en" href="${abs(sub)}">
 <link rel="alternate" hreflang="ko" href="${abs('ko/' + sub)}">
 <link rel="alternate" hreflang="x-default" href="${abs(sub)}">
-<link rel="alternate" type="application/rss+xml" title="${esc(t.ui.feedTitle)}" href="${abs(prefix(lang) + 'feed.xml')}">
+` : ''}<link rel="alternate" type="application/rss+xml" title="${esc(t.ui.feedTitle)}" href="${abs(prefix(lang) + 'feed.xml')}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Deep Thought Lab">
 <meta property="og:title" content="${esc(title)}">
@@ -144,7 +147,7 @@ function layout({ lang, sub, title, description, main, scripts = [], ogType = 'w
     </button>
     <nav class="nav" id="site-nav" aria-label="${lang === 'ko' ? '주 메뉴' : 'Primary'}">
       <ul class="nav__list">${nav}</ul>
-      <a class="nav__lang" href="${to(alt)}" lang="${other(lang)}" hreflang="${other(lang)}">${esc(t.otherLangLabel)}</a>
+      ${MULTI ? `<a class="nav__lang" href="${to(alt)}" lang="${other(lang)}" hreflang="${other(lang)}">${esc(t.otherLangLabel)}</a>` : ''}
     </nav>
   </div>
 </header>
@@ -179,7 +182,7 @@ ${main({ t, lang, to, link, root })}
         <h3>${esc(t.footer.contact)}</h3>
         <ul>
           <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
-          <li><a href="${to(alt)}" lang="${other(lang)}" hreflang="${other(lang)}">${esc(t.otherLangLabel)}</a></li>
+          ${MULTI ? `<li><a href="${to(alt)}" lang="${other(lang)}" hreflang="${other(lang)}">${esc(t.otherLangLabel)}</a></li>` : ''}
         </ul>
       </div>
     </div>
@@ -253,7 +256,6 @@ function home(lang) {
         <span class="mono muted" data-week-date>${fmtDate(q.date, lang)}</span>
       </div>
       <h2 class="qcard__q" data-week-q>${esc(q[lang])}</h2>
-      <p class="qcard__alt" lang="${other(lang)}" data-week-alt>${esc(q[other(lang)])}</p>
       <div class="qcard__foot">
         <a class="link-arrow" href="${hasCard(q.n) ? link('questions') + pad2(q.n) + '/' : link('questions') + '#q' + pad2(q.n)}" data-week-link data-base="${link('questions')}"><span data-week-link-text>${esc(hasCard(q.n) ? t.ui.open : t.ui.list)}</span> ${ARROW}</a>
         <a class="link-arrow" href="${link('questions')}" style="color:var(--muted)">${esc(t.ui.all)}</a>
@@ -383,7 +385,6 @@ function questionsPage(lang) {
           return `<li class="qrow" id="q${pad2(q.n)}" data-q="${q.n}"${hasCard(q.n) ? ' data-card' : ''} data-state="${state}">
         <span class="qrow__n">Q${pad2(q.n)}</span>
         <h3 class="qrow__q">${text}${extra.tag ? ` <span class="qtag">${esc(extra.tag)}</span>` : ''}</h3>
-        <p class="qrow__alt" lang="${other(lang)}">${esc(q[other(lang)])}</p>
         ${extra.note ? `<p class="qrow__note">${esc(extra.note)}</p>` : ''}
         <div class="qrow__side"><time class="qrow__date" datetime="${q.date}">${fmtDate(q.date, lang, 'short')}</time><span class="qstate" data-q-state>${esc(label)}</span></div>
       </li>`;
@@ -429,7 +430,6 @@ function cardPage(lang, n) {
       <span class="badge badge--plain"><time datetime="${q.date}">${fmtDate(q.date, lang)}</time></span>
     </div>
     <h1 class="qhero__q">${esc(q[lang])}</h1>
-    <p class="qhero__alt" lang="${other(lang)}">${esc(q[other(lang)])}</p>
   </div>
 </section>
 <section class="section" style="padding-top:clamp(8px,2vw,24px)">
@@ -670,7 +670,7 @@ ${p.sections
 }
 
 function notFound() {
-  const a = en.lost, b = ko.lost;
+  const a = en.lost;
   const base = BASE_PATH;
   return `<!doctype html>
 <html lang="en">
@@ -692,8 +692,7 @@ function notFound() {
       <p class="lost__code">${esc(a.code)}</p>
       <h1 class="lost__title">${esc(a.h1)}</h1>
       <p class="lost__text">${esc(a.text)}</p>
-      <p class="lost__text" lang="ko" style="margin-top:-12px">${esc(b.text)}</p>
-      <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn--primary" href="${base}">${esc(a.home)}</a><a class="btn btn--ghost" href="${base}questions/">${esc(a.all)}</a><a class="btn btn--ghost" href="${base}ko/" lang="ko">한국어</a></p>
+      <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn--primary" href="${base}">${esc(a.home)}</a><a class="btn btn--ghost" href="${base}questions/">${esc(a.all)}</a></p>
     </div>
   </section>
 </main>
@@ -745,7 +744,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(SRC, 'static'), OUT, { recursive: true });
 
 const urls = [];
-for (const lang of ['en', 'ko']) {
+for (const lang of LANGS) {
   const p = prefix(lang);
   const add = (sub, html) => { write(p + sub + 'index.html', html); urls.push(p + sub); };
   add('', home(lang));
@@ -767,8 +766,8 @@ write(
 );
 write(
   'assets/js/questions.js',
-  `window.DTL_QUESTIONS=${JSON.stringify(questions.map((q) => ({ n: q.n, d: q.date, c: q.chapter, en: q.en, ko: q.ko, card: hasCard(q.n) })))};\nwindow.DTL_CHAPTERS=${JSON.stringify(en.chapters.map((c, i) => ({ en: c.title, ko: ko.chapters[i].title })))};\n`
+  `window.DTL_QUESTIONS=${JSON.stringify(questions.map((q) => ({ n: q.n, d: q.date, c: q.chapter, ...Object.fromEntries(LANGS.map((l) => [l, q[l]])), card: hasCard(q.n) })))};\nwindow.DTL_CHAPTERS=${JSON.stringify(en.chapters.map((c, i) => Object.fromEntries(LANGS.map((l) => [l, L[l].chapters[i].title]))))};\n`
 );
 if (process.env.CNAME) write('CNAME', process.env.CNAME + '\n');
 
-console.log(`Built ${urls.length} pages → docs/${PREVIEW ? '  [PREVIEW: noindex]' : ''}  (today ${TODAY} KST, current question ${CURRENT || 'not started'})`);
+console.log(`Built ${urls.length} pages (${LANGS.join(', ')}) → docs/${PREVIEW ? '  [PREVIEW: noindex]' : ''}  (today ${TODAY} KST, current question ${CURRENT || 'not started'})`);

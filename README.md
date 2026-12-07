@@ -3,7 +3,7 @@
 The website of **Deep Thought Lab**, an independent lab for the practice of asking better questions.
 
 - Live site: https://deepthoughtlab.org
-- English at `/`, Korean at `/ko/`
+- English only, written for a global audience. A Korean language pack (`src/content/ko.mjs`) is kept for later and is not published; build it with `LANGS=en,ko`.
 - Plain static pages. No framework, no cookies, no analytics, no third-party requests.
 
 ## Structure
@@ -13,7 +13,7 @@ src/
   build.mjs            static site generator (Node, no dependencies)
   content/
     en.mjs             English copy
-    ko.mjs             Korean copy
+    ko.mjs             Korean language pack (not published yet)
     questions.json     the 42 questions and their dates
   static/              copied to the site as it is
     assets/css         site.css, fonts.css
@@ -40,6 +40,7 @@ Options, as environment variables:
 | --- | --- |
 | `CNAME=deepthoughtlab.org` | writes `docs/CNAME` for the custom domain |
 | `PREVIEW=1` | adds `noindex` and a closed `robots.txt`, for preview copies |
+| `LANGS=en,ko` | also builds the Korean language pack under `/ko/` |
 | `BASE_PATH=/repo-name/` | absolute base for the 404 page when served from a project path |
 
 ## Publishing the weekly question
@@ -51,7 +52,7 @@ Options, as environment variables:
 ## Editorial rules
 
 - No statistic or quotation without a source that can be traced.
-- Every page exists in English and Korean.
+- English is the only published language. Do not mix other languages into English pages.
 - Free to read. No ads. No tracking.
 
 ## Licences

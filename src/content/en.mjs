@@ -36,7 +36,7 @@ export default {
   ],
   qnotes: {
     40: { tag: 'Soft launch' },
-    41: { note: 'Homework for the Chuseok holiday week: ask your parents, and bring back what you hear.' },
+    41: { note: 'A homework week: ask your parents, or the oldest person you can reach, and bring back what you hear.' },
     42: { tag: 'Official opening', note: 'Asked on a Wednesday, the day the lab officially opens.' },
   },
   footer: {
@@ -155,7 +155,7 @@ export default {
     h1: 'Forty-two questions.',
     lead:
       'One question each Monday, from 7 December 2026 to 22 September 2027. The whole syllabus is public from the first day. Each week the current question gets a card: why it matters, a better way to ask it, and one small experiment to try.',
-    meta: ['42 weeks', '8 chapters', 'English and Korean'],
+    meta: ['42 weeks', '8 chapters', 'Free to use'],
     description:
       'The full syllabus of Deep Thought Lab: forty-two questions in eight chapters, one each Monday from 7 December 2026 to 22 September 2027.',
   },
@@ -440,7 +440,7 @@ export default {
     eyebrow: 'Charter · v0.1',
     h1: 'About the lab',
     lead: 'Deep Thought Lab is a small, independent lab with one subject: the practice of asking better questions.',
-    meta: ['Independent', 'Self-funded', 'English and Korean'],
+    meta: ['Independent', 'Self-funded', 'Open to everyone'],
     mission: { eyebrow: 'Mission', text: 'To help people find deeper questions, and make their own path with them.' },
     sections: [
       {
@@ -456,7 +456,7 @@ export default {
         title: 'How it works',
         body: [
           'The lab publishes one question every Monday for forty-two weeks, keeps two free tools, and runs a small set of experiments in the open.',
-          '<strong>The source is the method.</strong> The lab’s approach comes from a book on the practice of questioning, written by the lab’s founder. The current edition dates from 2025. A revised and expanded edition, in Korean and English, is planned for 22 September 2027.',
+          '<strong>The source is the method.</strong> The lab’s approach comes from a book on the practice of questioning, written by the lab’s founder. The current edition dates from 2025. A revised and expanded edition is planned for 22 September 2027.',
           '<strong>The lab is the experiment.</strong> Everything the book claims is treated here as something to test.',
         ],
       },

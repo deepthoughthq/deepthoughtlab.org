@@ -66,7 +66,6 @@
     var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
     set('[data-week-chapter]', (window.DTL_CHAPTERS || [])[q.c - 1] ? ROMAN[q.c - 1] + ' · ' + window.DTL_CHAPTERS[q.c - 1][lang] : '');
     set('[data-week-q]', q[lang]);
-    set('[data-week-alt]', q[lang === 'ko' ? 'en' : 'ko']);
     var link = card.querySelector('[data-week-link]');
     if (link) {
       var base = link.getAttribute('data-base');

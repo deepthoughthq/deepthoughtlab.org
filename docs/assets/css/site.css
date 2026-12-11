@@ -206,13 +206,13 @@ dl, dd { margin: 0; }
 .brand__mark .mark__tail { fill: var(--accent); }
 /* Q opens into ?: ring and tail morph (browsers without CSS "d" keep the closed Q). */
 @supports (d: path("M0 0")) {
-  .brand__mark .mark__ring { stroke-dasharray: 273.32 92.11; transition: stroke-dasharray 0.6s ease; }
-  .brand__mark .mark__tail { d: path("M90,174 C90,169.67 92.79,165.83 96.91,164.49 C101.03,163.15 105.54,164.62 108.09,168.12 C110.64,171.63 110.64,176.37 108.09,179.88 C105.54,183.38 101.03,184.85 96.91,183.51 C92.79,182.17 90,178.33 90,174 Z"); transition: d 0.6s ease; }
-  .brand:hover .mark__ring, .brand:focus-visible .mark__ring { stroke-dasharray: 364.42 0; }
-  .brand:hover .mark__tail, .brand:focus-visible .mark__tail { d: path("M132.71,116.35 C148.48,126.74 164.25,137.12 180.01,147.51 C186.95,153.75 187.52,160.1 181.72,166.54 C175.92,172.98 169.55,173.08 162.62,166.83 C150.64,152.23 138.66,137.64 126.69,123.04 C128.69,120.81 130.7,118.58 132.71,116.35 Z"); }
+  .brand__mark .mark__ring, .hero__art .mark__ring { stroke-dasharray: 273.32 92.11; transition: stroke-dasharray 0.6s ease; }
+  .brand__mark .mark__tail, .hero__art .mark__tail { d: path("M90,174 C90,169.67 92.79,165.83 96.91,164.49 C101.03,163.15 105.54,164.62 108.09,168.12 C110.64,171.63 110.64,176.37 108.09,179.88 C105.54,183.38 101.03,184.85 96.91,183.51 C92.79,182.17 90,178.33 90,174 Z"); transition: d 0.6s ease; }
+  .brand:hover .mark__ring, .brand:focus-visible .mark__ring, .hero__art:hover .mark__ring { stroke-dasharray: 364.42 0; }
+  .brand:hover .mark__tail, .brand:focus-visible .mark__tail, .hero__art:hover .mark__tail { d: path("M132.71,116.35 C148.48,126.74 164.25,137.12 180.01,147.51 C186.95,153.75 187.52,160.1 181.72,166.54 C175.92,172.98 169.55,173.08 162.62,166.83 C150.64,152.23 138.66,137.64 126.69,123.04 C128.69,120.81 130.7,118.58 132.71,116.35 Z"); }
   @media (prefers-reduced-motion: no-preference) {
-    .brand__mark .mark__ring { animation: mark-ring 1.5s 0.5s ease-in-out backwards; }
-    .brand__mark .mark__tail { animation: mark-tail 1.5s 0.5s ease-in-out backwards; }
+    .brand__mark .mark__ring, .hero__art .mark__ring { animation: mark-ring 1.5s 0.5s ease-in-out backwards; }
+    .brand__mark .mark__tail, .hero__art .mark__tail { animation: mark-tail 1.5s 0.5s ease-in-out backwards; }
   }
 }
 @keyframes mark-ring { from { stroke-dasharray: 364.42 0; } to { stroke-dasharray: 273.32 92.11; } }

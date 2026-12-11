@@ -81,8 +81,7 @@ function heroArt() {
   <g class="orbit"><circle cx="200" cy="50" r="4.5" fill="currentColor"/></g>
   <g class="orbit orbit--2"><circle cx="304" cy="200" r="3.5" fill="currentColor" fill-opacity=".85"/></g>
   <g class="orbit orbit--3"><circle cx="94" cy="306" r="2.5" fill="currentColor" fill-opacity=".6"/></g>
-  <path d="M152 188a48 48 0 1 1 48 48" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="200" cy="262" r="5.5" fill="currentColor"/>
+  <g transform="translate(200 200) scale(.8) translate(-100 -107)"><path class="mark__ring" d="M42,90 A58,58 0 1,1 100,148 A58,58 0 0,1 42,90" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><path class="mark__tail" fill="currentColor" d="M132.71,116.35 C148.48,126.74 164.25,137.12 180.01,147.51 C186.95,153.75 187.52,160.1 181.72,166.54 C175.92,172.98 169.55,173.08 162.62,166.83 C150.64,152.23 138.66,137.64 126.69,123.04 C128.69,120.81 130.7,118.58 132.71,116.35 Z"/></g>
 </svg>`;
 }
 

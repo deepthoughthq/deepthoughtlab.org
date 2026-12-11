@@ -58,8 +58,9 @@ function fmtDate(iso, lang, style = 'long') {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: style === 'long' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
 }
 
+// The mark is a Q that opens into a ? (ring plus a wren-tail that settles into a dot). Colours come from CSS.
 const MARK = (cls = 'brand__mark') =>
-  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.5a7.5 7.5 0 1 1 7.5 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="22" r="1.6" fill="currentColor"/></svg>`;
+  `<svg class="${cls}" viewBox="28 22 164 164" fill="none" aria-hidden="true"><path class="mark__ring" d="M42,90 A58,58 0 1,1 100,148 A58,58 0 0,1 42,90" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><path class="mark__tail" d="M132.71,116.35 C148.48,126.74 164.25,137.12 180.01,147.51 C186.95,153.75 187.52,160.1 181.72,166.54 C175.92,172.98 169.55,173.08 162.62,166.83 C150.64,152.23 138.66,137.64 126.69,123.04 C128.69,120.81 130.7,118.58 132.71,116.35 Z"/></svg>`;
 const ARROW = `<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const DOWN = `<svg class="move__arrow" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 4v14M5.5 12.5 11 18l5.5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 

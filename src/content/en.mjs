@@ -13,6 +13,7 @@ export default {
   ui: {
     skip: 'Skip to content',
     menu: 'Menu',
+    theme: 'Switch between light and dark',
     now: 'This week',
     next: 'Upcoming',
     past: 'Asked',
@@ -501,7 +502,7 @@ export default {
         id: 'privacy',
         title: 'Privacy',
         body: [
-          'This site sets no cookies, runs no analytics and loads nothing from third parties. The Question Engine and the Diary save what you enter in your own browser only, and you can clear it at any time.',
+          'This site sets no cookies, runs no analytics and loads nothing from third parties. The Question Engine and the Diary save what you enter, and the light or dark choice you make, in your own browser only, and you can clear it at any time.',
           'The site is served by GitHub Pages, which, like any web host, may log technical details such as IP addresses for security purposes.',
         ],
       },

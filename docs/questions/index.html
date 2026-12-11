@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
+<script>try{var t=localStorage.getItem("dtl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <body data-l-now="This week" data-l-next="Upcoming" data-l-past="Asked" data-l-published="Published" data-l-starts="First question" data-l-count="Question {n} of 42" data-l-open="Open the question card" data-l-list="See it in the syllabus">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -38,6 +39,7 @@
     </button>
     <nav class="nav" id="site-nav" aria-label="Primary">
       <ul class="nav__list"><li><a class="nav__link" href="../questions/" aria-current="page">Questions</a></li><li><a class="nav__link" href="../engine/">Engine</a></li><li><a class="nav__link" href="../diary/">Diary</a></li><li><a class="nav__link" href="../experiments/">Experiments</a></li><li><a class="nav__link" href="../about/">About</a></li></ul>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       
     </nav>
   </div>
@@ -52,38 +54,38 @@
   </div>
 </section>
 <div class="container">
-  <section class="qchapter" id="chapter-1" aria-labelledby="chapter-1-title">
+  <section class="qchapter" data-ch="1" id="chapter-1" aria-labelledby="chapter-1-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">I</p>
       <h2 class="qchapter__title" id="chapter-1-title">Questions</h2>
       <p class="qchapter__text">What a question is, and what makes one good.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q01" data-q="1" data-card data-state="now">
+      <li class="qrow" data-ch="1" id="q01" data-q="1" data-card data-state="now">
         <span class="qrow__n">Q01</span>
         <h3 class="qrow__q"><a href="../questions/01/">What question am I living inside right now?</a></h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2026-12-07">7 Dec 2026</time><span class="qstate" data-q-state>This week</span></div>
       </li>
-      <li class="qrow" id="q02" data-q="2" data-state="next">
+      <li class="qrow" data-ch="1" id="q02" data-q="2" data-state="next">
         <span class="qrow__n">Q02</span>
         <h3 class="qrow__q">If the answer is 42, what was the question?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2026-12-14">14 Dec 2026</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q03" data-q="3" data-state="next">
+      <li class="qrow" data-ch="1" id="q03" data-q="3" data-state="next">
         <span class="qrow__n">Q03</span>
         <h3 class="qrow__q">What makes a question good, and what makes it bad?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2026-12-21">21 Dec 2026</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q04" data-q="4" data-state="next">
+      <li class="qrow" data-ch="1" id="q04" data-q="4" data-state="next">
         <span class="qrow__n">Q04</span>
         <h3 class="qrow__q">What was the question that changed my life?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2026-12-28">28 Dec 2026</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q05" data-q="5" data-state="next">
+      <li class="qrow" data-ch="1" id="q05" data-q="5" data-state="next">
         <span class="qrow__n">Q05</span>
         <h3 class="qrow__q">When AI gives every answer, what is left for humans to do?</h3>
         
@@ -91,44 +93,44 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-2" aria-labelledby="chapter-2-title">
+  <section class="qchapter" data-ch="2" id="chapter-2" aria-labelledby="chapter-2-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">II</p>
       <h2 class="qchapter__title" id="chapter-2-title">How to think</h2>
       <p class="qchapter__text">Thinking versus reacting. Belief versus evidence.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q06" data-q="6" data-state="next">
+      <li class="qrow" data-ch="2" id="q06" data-q="6" data-state="next">
         <span class="qrow__n">Q06</span>
         <h3 class="qrow__q">Am I thinking, or just reacting?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-01-11">11 Jan 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q07" data-q="7" data-state="next">
+      <li class="qrow" data-ch="2" id="q07" data-q="7" data-state="next">
         <span class="qrow__n">Q07</span>
         <h3 class="qrow__q">When did I last admit I was wrong?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-01-18">18 Jan 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q08" data-q="8" data-state="next">
+      <li class="qrow" data-ch="2" id="q08" data-q="8" data-state="next">
         <span class="qrow__n">Q08</span>
         <h3 class="qrow__q">What do I firmly believe without evidence?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-01-25">25 Jan 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q09" data-q="9" data-state="next">
+      <li class="qrow" data-ch="2" id="q09" data-q="9" data-state="next">
         <span class="qrow__n">Q09</span>
         <h3 class="qrow__q">What do I see when I break the problem smaller?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-02-01">1 Feb 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q10" data-q="10" data-state="next">
+      <li class="qrow" data-ch="2" id="q10" data-q="10" data-state="next">
         <span class="qrow__n">Q10</span>
         <h3 class="qrow__q">How does this look from the other person's seat?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-02-08">8 Feb 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q11" data-q="11" data-state="next">
+      <li class="qrow" data-ch="2" id="q11" data-q="11" data-state="next">
         <span class="qrow__n">Q11</span>
         <h3 class="qrow__q">What changes a mind: information, experience, or people?</h3>
         
@@ -136,44 +138,44 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-3" aria-labelledby="chapter-3-title">
+  <section class="qchapter" data-ch="3" id="chapter-3" aria-labelledby="chapter-3-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">III</p>
       <h2 class="qchapter__title" id="chapter-3-title">Mastery</h2>
       <p class="qchapter__text">Practice, teachers, and what repetition makes of us.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q12" data-q="12" data-state="next">
+      <li class="qrow" data-ch="3" id="q12" data-q="12" data-state="next">
         <span class="qrow__n">Q12</span>
         <h3 class="qrow__q">What have I done for 10,000 hours, and did I choose it?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-02-22">22 Feb 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q13" data-q="13" data-state="next">
+      <li class="qrow" data-ch="3" id="q13" data-q="13" data-state="next">
         <span class="qrow__n">Q13</span>
         <h3 class="qrow__q">What separates a master from someone who simply did it long?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-03-01">1 Mar 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q14" data-q="14" data-state="next">
+      <li class="qrow" data-ch="3" id="q14" data-q="14" data-state="next">
         <span class="qrow__n">Q14</span>
         <h3 class="qrow__q">If my daily repetition makes me, what am I becoming?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-03-08">8 Mar 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q15" data-q="15" data-state="next">
+      <li class="qrow" data-ch="3" id="q15" data-q="15" data-state="next">
         <span class="qrow__n">Q15</span>
         <h3 class="qrow__q">Who am I learning from, and who am I teaching?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-03-15">15 Mar 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q16" data-q="16" data-state="next">
+      <li class="qrow" data-ch="3" id="q16" data-q="16" data-state="next">
         <span class="qrow__n">Q16</span>
         <h3 class="qrow__q">What does it take to turn failure into feedback?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-03-22">22 Mar 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q17" data-q="17" data-state="next">
+      <li class="qrow" data-ch="3" id="q17" data-q="17" data-state="next">
         <span class="qrow__n">Q17</span>
         <h3 class="qrow__q">If AI let me learn a 10-year skill in one year, what would I master?</h3>
         
@@ -181,50 +183,50 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-4" aria-labelledby="chapter-4-title">
+  <section class="qchapter" data-ch="4" id="chapter-4" aria-labelledby="chapter-4-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">IV</p>
       <h2 class="qchapter__title" id="chapter-4-title">AI</h2>
       <p class="qchapter__text">What to hand over, what to keep, and who should lead.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q18" data-q="18" data-state="next">
+      <li class="qrow" data-ch="4" id="q18" data-q="18" data-state="next">
         <span class="qrow__n">Q18</span>
         <h3 class="qrow__q">What will I hand to AI, and what will I never hand over?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-04-05">5 Apr 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q19" data-q="19" data-state="next">
+      <li class="qrow" data-ch="4" id="q19" data-q="19" data-state="next">
         <span class="qrow__n">Q19</span>
         <h3 class="qrow__q">If I built one engine to do my repeating work, what would it be?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-04-12">12 Apr 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q20" data-q="20" data-state="next">
+      <li class="qrow" data-ch="4" id="q20" data-q="20" data-state="next">
         <span class="qrow__n">Q20</span>
         <h3 class="qrow__q">What share of my work is really a yes/no judgment?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-04-19">19 Apr 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q21" data-q="21" data-state="next">
+      <li class="qrow" data-ch="4" id="q21" data-q="21" data-state="next">
         <span class="qrow__n">Q21</span>
         <h3 class="qrow__q">Can I tell when the AI is wrong?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-04-26">26 Apr 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q22" data-q="22" data-state="next">
+      <li class="qrow" data-ch="4" id="q22" data-q="22" data-state="next">
         <span class="qrow__n">Q22</span>
         <h3 class="qrow__q">What should I guard more than my passwords?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-05-03">3 May 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q23" data-q="23" data-state="next">
+      <li class="qrow" data-ch="4" id="q23" data-q="23" data-state="next">
         <span class="qrow__n">Q23</span>
         <h3 class="qrow__q">If AI remembers me, what do I want it to forget?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-05-10">10 May 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q24" data-q="24" data-state="next">
+      <li class="qrow" data-ch="4" id="q24" data-q="24" data-state="next">
         <span class="qrow__n">Q24</span>
         <h3 class="qrow__q">When humans and AI form one team, who should lead?</h3>
         
@@ -232,32 +234,32 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-5" aria-labelledby="chapter-5-title">
+  <section class="qchapter" data-ch="5" id="chapter-5" aria-labelledby="chapter-5-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">V</p>
       <h2 class="qchapter__title" id="chapter-5-title">Quantum mechanics</h2>
       <p class="qchapter__text">Observation, two possibilities at once, and acting without certainty.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q25" data-q="25" data-state="next">
+      <li class="qrow" data-ch="5" id="q25" data-q="25" data-state="next">
         <span class="qrow__n">Q25</span>
         <h3 class="qrow__q">Can looking change the outcome? When did the way I looked change the result?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-05-24">24 May 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q26" data-q="26" data-state="next">
+      <li class="qrow" data-ch="5" id="q26" data-q="26" data-state="next">
         <span class="qrow__n">Q26</span>
         <h3 class="qrow__q">What does it mean to hold two possibilities at once? What are mine?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-05-31">31 May 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q27" data-q="27" data-state="next">
+      <li class="qrow" data-ch="5" id="q27" data-q="27" data-state="next">
         <span class="qrow__n">Q27</span>
         <h3 class="qrow__q">If I accept I can never know exactly, how do my decisions change?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-06-07">7 Jun 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q28" data-q="28" data-state="next">
+      <li class="qrow" data-ch="5" id="q28" data-q="28" data-state="next">
         <span class="qrow__n">Q28</span>
         <h3 class="qrow__q">How do I move when nothing is certain?</h3>
         
@@ -265,32 +267,32 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-6" aria-labelledby="chapter-6-title">
+  <section class="qchapter" data-ch="6" id="chapter-6" aria-labelledby="chapter-6-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">VI</p>
       <h2 class="qchapter__title" id="chapter-6-title">Poverty</h2>
       <p class="qchapter__text">Money, belief, inheritance, and how much is enough.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q29" data-q="29" data-state="next">
+      <li class="qrow" data-ch="6" id="q29" data-q="29" data-state="next">
         <span class="qrow__n">Q29</span>
         <h3 class="qrow__q">What is the difference between having no money and being poor?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-06-21">21 Jun 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q30" data-q="30" data-state="next">
+      <li class="qrow" data-ch="6" id="q30" data-q="30" data-state="next">
         <span class="qrow__n">Q30</span>
         <h3 class="qrow__q">Am I poor because of what I lack, or because of what I believe?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-06-28">28 Jun 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q31" data-q="31" data-state="next">
+      <li class="qrow" data-ch="6" id="q31" data-q="31" data-state="next">
         <span class="qrow__n">Q31</span>
         <h3 class="qrow__q">Is poverty inherited, or learned?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-07-05">5 Jul 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q32" data-q="32" data-state="next">
+      <li class="qrow" data-ch="6" id="q32" data-q="32" data-state="next">
         <span class="qrow__n">Q32</span>
         <h3 class="qrow__q">How much is enough?</h3>
         
@@ -298,32 +300,32 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-7" aria-labelledby="chapter-7-title">
+  <section class="qchapter" data-ch="7" id="chapter-7" aria-labelledby="chapter-7-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">VII</p>
       <h2 class="qchapter__title" id="chapter-7-title">War</h2>
       <p class="qchapter__text">The fights we are in, and the ones we keep repeating.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q33" data-q="33" data-state="next">
+      <li class="qrow" data-ch="7" id="q33" data-q="33" data-state="next">
         <span class="qrow__n">Q33</span>
         <h3 class="qrow__q">Who, or what, am I fighting right now?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-07-19">19 Jul 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q34" data-q="34" data-state="next">
+      <li class="qrow" data-ch="7" id="q34" data-q="34" data-state="next">
         <span class="qrow__n">Q34</span>
         <h3 class="qrow__q">Am I winning battles and losing the war?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-07-26">26 Jul 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q35" data-q="35" data-state="next">
+      <li class="qrow" data-ch="7" id="q35" data-q="35" data-state="next">
         <span class="qrow__n">Q35</span>
         <h3 class="qrow__q">How do I win without fighting?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-08-02">2 Aug 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q36" data-q="36" data-state="next">
+      <li class="qrow" data-ch="7" id="q36" data-q="36" data-state="next">
         <span class="qrow__n">Q36</span>
         <h3 class="qrow__q">Why do wars repeat, and what about the war inside me?</h3>
         
@@ -331,44 +333,44 @@
       </li>
     </ol>
   </section>
-  <section class="qchapter" id="chapter-8" aria-labelledby="chapter-8-title">
+  <section class="qchapter" data-ch="8" id="chapter-8" aria-labelledby="chapter-8-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">VIII</p>
       <h2 class="qchapter__title" id="chapter-8-title">Life</h2>
       <p class="qchapter__text">The path so far, the next one, and the question not yet asked.</p>
     </div>
     <ol class="qrows">
-      <li class="qrow" id="q37" data-q="37" data-state="next">
+      <li class="qrow" data-ch="8" id="q37" data-q="37" data-state="next">
         <span class="qrow__n">Q37</span>
         <h3 class="qrow__q">Where are the highest and lowest points of my life graph, and why?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-08-16">16 Aug 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q38" data-q="38" data-state="next">
+      <li class="qrow" data-ch="8" id="q38" data-q="38" data-state="next">
         <span class="qrow__n">Q38</span>
         <h3 class="qrow__q">What do I get up for?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-08-23">23 Aug 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q39" data-q="39" data-state="next">
+      <li class="qrow" data-ch="8" id="q39" data-q="39" data-state="next">
         <span class="qrow__n">Q39</span>
         <h3 class="qrow__q">What would I, ten years from now, ask me today?</h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-08-30">30 Aug 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q40" data-q="40" data-state="next">
+      <li class="qrow" data-ch="8" id="q40" data-q="40" data-state="next">
         <span class="qrow__n">Q40</span>
         <h3 class="qrow__q">What is my next path? <span class="qtag">Soft launch</span></h3>
         
         <div class="qrow__side"><time class="qrow__date" datetime="2027-09-06">6 Sept 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q41" data-q="41" data-state="next">
+      <li class="qrow" data-ch="8" id="q41" data-q="41" data-state="next">
         <span class="qrow__n">Q41</span>
         <h3 class="qrow__q">(Ask your parents) What was the biggest war and the biggest poverty of your life?</h3>
         <p class="qrow__note">A homework week: ask your parents, or the oldest person you can reach, and bring back what you hear.</p>
         <div class="qrow__side"><time class="qrow__date" datetime="2027-09-13">13 Sept 2027</time><span class="qstate" data-q-state>Upcoming</span></div>
       </li>
-      <li class="qrow" id="q42" data-q="42" data-state="next">
+      <li class="qrow" data-ch="8" id="q42" data-q="42" data-state="next">
         <span class="qrow__n">Q42</span>
         <h3 class="qrow__q">About life, the universe and everything: what is the most important question I have not yet asked? <span class="qtag">Official opening</span></h3>
         <p class="qrow__note">Asked on a Wednesday, the day the lab officially opens.</p>

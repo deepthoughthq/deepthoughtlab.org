@@ -35,8 +35,8 @@
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark values are used when the visitor picks "night" (data-theme), or when the system prefers dark and nothing was picked. */
+:root[data-theme="dark"] {
     --paper: #0f1514;
     --surface: #141c1a;
     --ink: #eceae2;
@@ -50,8 +50,44 @@
     --on-accent: #0d1312;
     --night: #090e0d;
     --night-2: #101716;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --paper: #0f1514;
+      --surface: #141c1a;
+      --ink: #eceae2;
+      --ink-2: #d6d4cb;
+      --muted: #98a19c;
+      --line: #27312e;
+      --line-soft: #1d2624;
+      --accent: #8fd3b5;
+      --accent-strong: #b6e7d0;
+      --accent-soft: #16231f;
+      --on-accent: #0d1312;
+      --night: #090e0d;
+      --night-2: #101716;
   }
 }
+
+/* One quiet hue per chapter, used as a thin marker only (never for text on its own). */
+:root {
+  --ch1: hsl(160 38% 42%); --ch2: hsl(212 48% 52%); --ch3: hsl(36 62% 48%); --ch4: hsl(262 40% 56%);
+  --ch5: hsl(190 52% 40%); --ch6: hsl(16 58% 50%); --ch7: hsl(350 44% 50%); --ch8: hsl(84 40% 42%);
+}
+:root[data-theme="dark"] {
+  --ch1: hsl(160 44% 62%); --ch2: hsl(212 62% 70%); --ch3: hsl(38 72% 64%); --ch4: hsl(262 56% 74%);
+  --ch5: hsl(190 56% 62%); --ch6: hsl(16 70% 68%); --ch7: hsl(350 62% 70%); --ch8: hsl(84 48% 62%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ch1: hsl(160 44% 62%); --ch2: hsl(212 62% 70%); --ch3: hsl(38 72% 64%); --ch4: hsl(262 56% 74%);
+    --ch5: hsl(190 56% 62%); --ch6: hsl(16 70% 68%); --ch7: hsl(350 62% 70%); --ch8: hsl(84 48% 62%);
+  }
+}
+[data-ch="1"] { --ch: var(--ch1); } [data-ch="2"] { --ch: var(--ch2); } [data-ch="3"] { --ch: var(--ch3); } [data-ch="4"] { --ch: var(--ch4); }
+[data-ch="5"] { --ch: var(--ch5); } [data-ch="6"] { --ch: var(--ch6); } [data-ch="7"] { --ch: var(--ch7); } [data-ch="8"] { --ch: var(--ch8); }
 
 /* ---------- Base ---------- */
 
@@ -181,6 +217,14 @@ dl, dd { margin: 0; }
   font-size: 0.8125rem; font-weight: 600; text-decoration: none; color: var(--ink-2); white-space: nowrap;
 }
 .nav__lang:hover { border-color: var(--ink); color: var(--ink); }
+
+.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-left: 6px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer; }
+.theme-btn:hover { border-color: var(--ink); color: var(--ink); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: block; } :root[data-theme="dark"] .theme-btn .moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .sun { display: block; } :root:not([data-theme="light"]) .theme-btn .moon { display: none; } }
+@media (max-width: 860px) { .theme-btn { margin: 16px 0 0; align-self: flex-start; } }
 
 .nav-toggle {
   display: none; align-items: center; justify-content: center;
@@ -324,6 +368,7 @@ dl, dd { margin: 0; }
 .chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
 .chapter { position: relative; display: flex; flex-direction: column; min-height: 220px; padding: 22px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background-color 0.18s ease; }
 .chapter:hover { background: var(--surface); color: inherit; }
+.chapter[data-ch]::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; background: var(--ch); }
 .chapter__roman { font-family: var(--font-serif); font-size: 1.05rem; font-style: italic; color: var(--accent); }
 .chapter__title { margin-top: auto; font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.15; }
 :lang(ko) .chapter__title { font-family: var(--font-sans); font-weight: 650; font-size: 1.3rem; letter-spacing: -0.03em; }
@@ -406,6 +451,12 @@ dl, dd { margin: 0; }
 .qchapter__text { margin-top: 10px; color: var(--muted); font-size: 0.98rem; max-width: 22em; }
 .qrow { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 6px 18px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line-soft); }
 .qrow:first-child { border-top: 0; padding-top: 4px; }
+.qrow[data-ch] { position: relative; }
+.qrow[data-ch]::before { content: ""; position: absolute; left: -14px; top: 27px; width: 6px; height: 6px; border-radius: 50%; background: var(--ch); }
+.qrow[data-ch]:first-child::before { top: 13px; }
+.qchapter[data-ch] .qchapter__roman { color: var(--ch); }
+.qchapter[data-ch] .qchapter__head { border-left: 3px solid var(--ch); padding-left: 16px; }
+.badge[data-ch]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--ch); vertical-align: 0.05em; }
 .qrow__n { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.04em; }
 .qrow__q { font-family: var(--font-serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.012em; }
 :lang(ko) .qrow__q { font-family: var(--font-sans); font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.3rem); letter-spacing: -0.03em; line-height: 1.45; }

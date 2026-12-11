@@ -13,6 +13,7 @@ export default {
   ui: {
     skip: '본문으로 건너뛰기',
     menu: '메뉴',
+    theme: '밝은 화면과 어두운 화면 전환',
     now: '이번 주',
     next: '예정',
     past: '지난 질문',

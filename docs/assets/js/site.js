@@ -15,6 +15,18 @@
     });
   }
 
+  // Colour theme: follows the system until the visitor picks one; the choice stays in this browser only.
+  var themeBtn = d.querySelector('[data-theme-toggle]');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var root = d.documentElement;
+      var cur = root.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('dtl-theme', next); } catch (e) {}
+    });
+  }
+
   // The weekly schedule runs on Korea Standard Time (UTC+9).
   function todayKST() {
     var now = new Date();

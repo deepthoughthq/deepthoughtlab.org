@@ -138,6 +138,7 @@ ${MULTI ? `<link rel="alternate" hreflang="en" href="${abs(sub)}">
 <link rel="stylesheet" href="${to('assets/css/fonts.css')}">
 <link rel="stylesheet" href="${to('assets/css/site.css')}">${jsonld}
 </head>
+<script>try{var t=localStorage.getItem("dtl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <body data-l-now="${esc(t.ui.now)}" data-l-next="${esc(t.ui.next)}" data-l-past="${esc(t.ui.past)}" data-l-published="${esc(t.ui.published)}" data-l-starts="${esc(t.ui.starts)}" data-l-count="${esc(t.ui.count)}" data-l-open="${esc(t.ui.open)}" data-l-list="${esc(t.ui.list)}">
 <a class="skip" href="#main">${esc(t.ui.skip)}</a>
 <header class="site-header">
@@ -149,6 +150,7 @@ ${MULTI ? `<link rel="alternate" hreflang="en" href="${abs(sub)}">
     </button>
     <nav class="nav" id="site-nav" aria-label="${lang === 'ko' ? '주 메뉴' : 'Primary'}">
       <ul class="nav__list">${nav}</ul>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="${esc(t.ui.theme)}" title="${esc(t.ui.theme)}"><svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       ${MULTI ? `<a class="nav__lang" href="${to(alt)}" lang="${other(lang)}" hreflang="${other(lang)}">${esc(t.otherLangLabel)}</a>` : ''}
     </nav>
   </div>
@@ -311,7 +313,7 @@ function home(lang) {
       ${t.chapters
         .map((c, i) => {
           const [a, b] = chapterRange(i + 1);
-          return `<a class="chapter" href="${link('questions')}#chapter-${i + 1}">
+          return `<a class="chapter" data-ch="${i + 1}" href="${link('questions')}#chapter-${i + 1}">
         <span class="chapter__roman">${ROMAN[i]}</span>
         <h3 class="chapter__title">${esc(c.title)}</h3>
         <p class="chapter__text">${esc(c.text)}</p>
@@ -385,7 +387,7 @@ function questionsPage(lang) {
           const label = state === 'now' ? t.ui.now : state === 'next' ? t.ui.next : hasCard(q.n) ? t.ui.published : t.ui.past;
           const extra = t.qnotes[q.n] || {};
           const text = hasCard(q.n) ? `<a href="${link('questions')}${pad2(q.n)}/">${esc(q[lang])}</a>` : esc(q[lang]);
-          return `<li class="qrow" id="q${pad2(q.n)}" data-q="${q.n}"${hasCard(q.n) ? ' data-card' : ''} data-state="${state}">
+          return `<li class="qrow" data-ch="${q.chapter}" id="q${pad2(q.n)}" data-q="${q.n}"${hasCard(q.n) ? ' data-card' : ''} data-state="${state}">
         <span class="qrow__n">Q${pad2(q.n)}</span>
         <h3 class="qrow__q">${text}${extra.tag ? ` <span class="qtag">${esc(extra.tag)}</span>` : ''}</h3>
         ${extra.note ? `<p class="qrow__note">${esc(extra.note)}</p>` : ''}
@@ -393,7 +395,7 @@ function questionsPage(lang) {
       </li>`;
         })
         .join('\n      ');
-      return `<section class="qchapter" id="chapter-${i + 1}" aria-labelledby="chapter-${i + 1}-title">
+      return `<section class="qchapter" data-ch="${i + 1}" id="chapter-${i + 1}" aria-labelledby="chapter-${i + 1}-title">
     <div class="qchapter__head">
       <p class="qchapter__roman">${ROMAN[i]}</p>
       <h2 class="qchapter__title" id="chapter-${i + 1}-title">${esc(c.title)}</h2>
@@ -429,7 +431,7 @@ function cardPage(lang, n) {
     <div class="qhero__crumbs">
       <a href="${link('questions')}">← ${esc(t.card.back)}</a>
       <span class="badge">${esc(t.ui.count.replace('{n}', n))}</span>
-      <span class="badge badge--plain">${ROMAN[q.chapter - 1]} · ${esc(t.chapters[q.chapter - 1].title)}</span>
+      <span class="badge badge--plain" data-ch="${q.chapter}">${ROMAN[q.chapter - 1]} · ${esc(t.chapters[q.chapter - 1].title)}</span>
       <span class="badge badge--plain"><time datetime="${q.date}">${fmtDate(q.date, lang)}</time></span>
     </div>
     <h1 class="qhero__q">${esc(q[lang])}</h1>

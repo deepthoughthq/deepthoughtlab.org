@@ -22,11 +22,13 @@ const PREVIEW = process.env.PREVIEW === '1';
 // Languages to publish. English only for now; the Korean pack (content/ko.mjs) is kept for later: LANGS=en,ko
 const LANGS = (process.env.LANGS || 'en').split(',').map((s) => s.trim()).filter((l) => l === 'en' || l === 'ko');
 const MULTI = LANGS.length > 1;
+// Payment link for the support page (Stripe). Without it, the page and its footer link are not built.
+const SUPPORT_URL = process.env.SUPPORT_URL || '';
 
 const L = { en, ko };
 const questions = JSON.parse(fs.readFileSync(path.join(SRC, 'content', 'questions.json'), 'utf8'));
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-const PAGES = { home: '', questions: 'questions/', engine: 'engine/', diary: 'diary/', experiments: 'experiments/', about: 'about/' };
+const PAGES = { home: '', questions: 'questions/', engine: 'engine/', diary: 'diary/', experiments: 'experiments/', about: 'about/', support: 'support/' };
 
 // ---------- helpers ----------
 
@@ -175,6 +177,7 @@ ${main({ t, lang, to, link, root })}
         <ul>
           <li><a href="${link('about')}">${esc(t.footer.charter)}</a></li>
           <li><a href="${link('about')}#privacy">${esc(t.footer.privacy)}</a></li>
+          ${SUPPORT_URL && t.support ? `<li><a href="${link('support')}">${esc(t.footer.support)}</a></li>` : ''}
           <li><a href="${to(prefix(lang) + 'feed.xml')}">${esc(t.footer.feed)}</a></li>
         </ul>
       </div>
@@ -669,6 +672,35 @@ ${p.sections
   });
 }
 
+function supportPage(lang) {
+  const t = L[lang];
+  const p = t.support;
+  return layout({
+    lang,
+    sub: PAGES.support,
+    title: p.title,
+    description: p.description,
+    scripts: ['site.js'],
+    main: () => `${pageHead(p)}
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <h2 class="split__title">${esc(p.give.title)}</h2>
+      <div class="split__body">${p.give.body.map((x) => `<p>${x}</p>`).join('')}<p><a class="btn btn--primary" href="${esc(SUPPORT_URL)}" rel="noopener">${esc(p.give.cta)}</a></p><p class="note">${esc(p.give.note)}</p></div>
+    </div>
+  </div>
+</section>
+<section class="section section--line" style="padding-block:clamp(44px,6vw,80px)">
+  <div class="container">
+    <div class="split">
+      <h2 class="split__title">${esc(p.promise.title)}</h2>
+      <div class="split__body"><ul>${p.promise.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+  </div>
+</section>`,
+  });
+}
+
 function notFound() {
   const a = en.lost;
   const base = BASE_PATH;
@@ -754,6 +786,7 @@ for (const lang of LANGS) {
   add(PAGES.diary, diaryPage(lang));
   add(PAGES.experiments, experimentsPage(lang));
   add(PAGES.about, aboutPage(lang));
+  if (SUPPORT_URL && L[lang].support) add(PAGES.support, supportPage(lang));
   write(p + 'feed.xml', feed(lang));
 }
 

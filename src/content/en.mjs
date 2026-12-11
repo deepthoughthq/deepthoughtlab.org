@@ -45,6 +45,7 @@ export default {
     contact: 'Contact',
     charter: 'Charter',
     privacy: 'Privacy',
+    support: 'Support the lab',
     feed: 'RSS feed',
     promise: 'Free to read. No ads. No tracking.',
     rights: '© 2026 Deep Thought Lab',
@@ -430,6 +431,25 @@ export default {
         'The lab’s method comes from a book, and books collect numbers and quotations that are repeated more often than they are verified. So the lab checks its own source first.',
         'Any figure or quotation we cannot trace to an original source is corrected or removed in the next edition, and the correction is noted here.',
       ],
+    },
+  },
+
+  support: {
+    title: 'Support the lab · Deep Thought Lab',
+    description: 'Everything at Deep Thought Lab is free. If it helped you, you can help keep it that way with a one-time gift.',
+    eyebrow: 'Support',
+    h1: 'Support the lab',
+    lead: 'Everything here is free to read and free to use. If a question or a tool helped you, a gift helps us keep it that way.',
+    meta: ['Optional', 'One-time gift', 'Paid through Stripe'],
+    give: {
+      title: 'Make a gift',
+      body: ['Gifts pay for the domain, the tools and the time it takes to write and test each question. Nothing is locked behind a gift, and nobody is asked twice.'],
+      cta: 'Give through Stripe',
+      note: 'You will leave this site for a secure Stripe page. We never see your card details.',
+    },
+    promise: {
+      title: 'What stays the same',
+      list: ['Every question, tool and experiment stays free.', 'No ads, no trackers, no paywalls.', 'Gifts never change what we publish or who we publish it for.'],
     },
   },
 

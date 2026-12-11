@@ -48,7 +48,7 @@ const tree = [];
 let done = 0;
 const queue = [...files];
 await Promise.all(
-  Array.from({ length: 5 }, async () => {
+  Array.from({ length: Number(process.env.CONC || 5) }, async () => {
     for (let file = queue.shift(); file; file = queue.shift()) {
       const blob = await api('POST', '/git/blobs', { content: fs.readFileSync(file).toString('base64'), encoding: 'base64' });
       tree.push({ path: path.relative(ROOT, file).split(path.sep).join('/'), mode: '100644', type: 'blob', sha: blob.sha });

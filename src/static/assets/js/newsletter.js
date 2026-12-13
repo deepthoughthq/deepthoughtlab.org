@@ -1,12 +1,12 @@
 /* Deep Thought Lab · newsletter pop-up. No dependencies, no network calls.
    Shows once, after the reader has scrolled about half a page or moves to leave (desktop),
-   never before 8 seconds. Closing it keeps it away for 30 days; signing up keeps it away for good.
+   never before 8 seconds. Closing it keeps it away for 7 days; signing up keeps it away for good.
    The only thing stored is a date in this browser (localStorage), the same way the theme choice is kept. */
 (function () {
   'use strict';
   var d = document;
   var pop = d.querySelector('[data-nl-pop]');
-  var KEY_CLOSED = 'dtl-nl-closed', KEY_JOINED = 'dtl-nl-joined', DAYS = 30;
+  var KEY_CLOSED = 'dtl-nl-closed', KEY_JOINED = 'dtl-nl-joined', DAYS = 7;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 

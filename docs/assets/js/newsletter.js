@@ -21,7 +21,9 @@
   if (!force && (get(KEY_JOINED) || (closedAt && Date.now() - closedAt < DAYS * 864e5))) return;
 
   var shown = false, ready = force, last = null;
-  setTimeout(function () { ready = true; }, 8000);
+  function halfway() { var h = d.documentElement.scrollHeight - innerHeight; return h > 0 && scrollY / h > 0.5; }
+  // If the reader already went past halfway before 8 seconds, open as soon as the 8 seconds are up.
+  setTimeout(function () { ready = true; if (halfway()) open(); }, 8000);
 
   function open() {
     if (shown || !ready) return;
@@ -70,8 +72,7 @@
 
   if (force) { open(); return; }
   window.addEventListener('scroll', function () {
-    var h = d.documentElement.scrollHeight - innerHeight;
-    if (h > 0 && scrollY / h > 0.5) open();
+    if (halfway()) open();
   }, { passive: true });
   d.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0) open(); });
 })();

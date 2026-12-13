@@ -235,7 +235,7 @@ ${main({ t, lang, to, link, root })}
     <div class="site-footer__bottom"><span>${esc(t.footer.rights)}</span><span>${esc(t.footer.promise)}</span></div>
   </div>
 </footer>
-${NL && t.newsletter && sub !== PAGES.newsletter ? popup(t.newsletter) : ''}
+${NL && t.newsletter && ![PAGES.newsletter, PAGES.nlThanks, PAGES.nlConfirmed].includes(sub) ? popup(t.newsletter) : ''}
 ${(NL && t.newsletter ? [...scripts, 'newsletter.js'] : scripts).map((s) => `<script src="${to('assets/js/' + s)}" defer></script>`).join('\n')}
 </body>
 </html>

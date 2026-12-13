@@ -24,11 +24,43 @@ const LANGS = (process.env.LANGS || 'en').split(',').map((s) => s.trim()).filter
 const MULTI = LANGS.length > 1;
 // Payment link for the support page (Stripe). Without it, the page and its footer link are not built.
 const SUPPORT_URL = process.env.SUPPORT_URL || '';
+// Newsletter signup endpoint (a plain HTML form POST, e.g. Buttondown embed-subscribe). Without it, the home page keeps RSS + email only.
+const NEWSLETTER_ACTION = process.env.NEWSLETTER_ACTION || '';
+// Which service receives the form: 'kit' (field email_address) or 'buttondown' (field email + embed=1).
+const NL_PROVIDER = process.env.NEWSLETTER_PROVIDER === 'buttondown' ? 'buttondown' : 'kit';
+const NL_FIELD = NL_PROVIDER === 'buttondown' ? 'email' : 'email_address';
+const NL = Boolean(NEWSLETTER_ACTION);
+// Kit form per spot, so we can see which spot brings readers. Use NEWSLETTER_ACTION=https://app.kit.com/forms/{id}/subscriptions
+const KIT_FORMS = { 'nlpop-email': '10322606', 'follow-email': '10322608', 'strip-email': '10322608', 'card-email': '10322609', 'page-email': '10322611', 'letter-email': '10322611' };
+const nlAction = (id) => NEWSLETTER_ACTION.replace('{id}', KIT_FORMS[id] || KIT_FORMS['page-email']);
 
 const L = { en, ko };
 const questions = JSON.parse(fs.readFileSync(path.join(SRC, 'content', 'questions.json'), 'utf8'));
+// Letters: the full text lives only in subscribers' inboxes. The site shows a teaser, and only from the send date
+// (LETTERS_PREVIEW=1 shows future ones for local review).
+const LETTERS = JSON.parse(fs.readFileSync(path.join(SRC, 'content', 'letters.json'), 'utf8'));
+const LETTER_OPEN_DAYS = 28; // full text opens to everyone 4 weeks after the send date (subscribers get it first)
+const letterBody = (l) => {
+  const f = path.join(SRC, 'content', 'letters', `${String(l.n).padStart(2, '0')}.md`);
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+};
+// Tiny markdown for letters: ## heading, > quote, 1. list, - list, paragraphs (single newlines = <br>), **bold**, *em*.
+function mdToHtml(md) {
+  const e = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inl = (x) => e(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  return md.trim().split(/\n\s*\n/).map((b) => {
+    const ls = b.split('\n');
+    if (b.startsWith('## ')) return `<h2>${inl(b.slice(3))}</h2>`;
+    if (ls.every((x) => x.startsWith('> '))) { const q = ls.map((x) => x.slice(2)); return `<blockquote><p>${inl(q[0])}</p>${q.slice(1).map((c) => `<cite>${inl(c)}</cite>`).join('')}</blockquote>`; }
+    if (ls.every((x) => /^\d+\. /.test(x))) return `<ol>${ls.map((x) => `<li>${inl(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+    if (ls.every((x) => x.startsWith('- '))) return `<ul>${ls.map((x) => `<li>${inl(x.slice(2))}</li>`).join('')}</ul>`;
+    return `<p>${ls.map(inl).join('<br>')}</p>`;
+  }).join('\n');
+}
+const addDays = (iso, d) => new Date(Date.parse(iso + 'T00:00:00Z') + d * 864e5).toISOString().slice(0, 10);
+const letterIsOpen = (l) => addDays(l.date, LETTER_OPEN_DAYS) <= TODAY && Boolean(letterBody(l));
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-const PAGES = { home: '', questions: 'questions/', engine: 'engine/', diary: 'diary/', experiments: 'experiments/', about: 'about/', support: 'support/' };
+const PAGES = { home: '', questions: 'questions/', engine: 'engine/', diary: 'diary/', experiments: 'experiments/', about: 'about/', support: 'support/', newsletter: 'newsletter/', nlThanks: 'newsletter/thanks/', nlConfirmed: 'newsletter/confirmed/', letters: 'letters/' };
 
 // ---------- helpers ----------
 
@@ -48,7 +80,7 @@ function todayKST() {
   const k = new Date(Date.now() + 9 * 3600 * 1000);
   return k.toISOString().slice(0, 10);
 }
-const TODAY = todayKST();
+const TODAY = process.env.BUILD_TODAY || todayKST(); // BUILD_TODAY only for local previews
 const CURRENT = questions.reduce((cur, q) => (q.date <= TODAY ? q.n : cur), 0);
 
 function fmtDate(iso, lang, style = 'long') {
@@ -62,6 +94,14 @@ function fmtDate(iso, lang, style = 'long') {
 const MARK = (cls = 'brand__mark') =>
   `<svg class="${cls}" viewBox="28 22 164 164" fill="none" aria-hidden="true"><path class="mark__ring" d="M42,90 A58,58 0 1,1 100,148 A58,58 0 0,1 42,90" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><path class="mark__tail" d="M132.71,116.35 C148.48,126.74 164.25,137.12 180.01,147.51 C186.95,153.75 187.52,160.1 181.72,166.54 C175.92,172.98 169.55,173.08 162.62,166.83 C150.64,152.23 138.66,137.64 126.69,123.04 C128.69,120.81 130.7,118.58 132.71,116.35 Z"/></svg>`;
 const ARROW = `<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Newsletter signup form. Plain HTML POST: no third-party script is loaded on the lab's pages.
+const signupForm = (f, { id, variant = 'inline', button } = {}) => `<form class="nlform nlform--${variant}" action="${esc(nlAction(id))}" method="post" data-nl-form>
+  <label class="visually-hidden" for="${id}">${esc(f.label)}</label>
+  <input id="${id}" class="nlform__input" type="email" name="${NL_FIELD}" required autocomplete="email" placeholder="${esc(f.placeholder)}">${NL_PROVIDER === 'buttondown' ? '<input type="hidden" name="embed" value="1">' : ''}
+  <button class="nlform__btn" type="submit">${esc(button || f.button)}</button>
+</form>`;
+const CLOSE_X = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 const DOWN = `<svg class="move__arrow" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 4v14M5.5 12.5 11 18l5.5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 function heroArt() {
@@ -95,7 +135,7 @@ function layout({ lang, sub, title, description, main, scripts = [], ogType = 'w
   const to = (p) => root + p || './';
   const link = (id) => to(prefix(lang) + PAGES[id]);
   const alt = prefix(other(lang)) + sub;
-  const nav = ['questions', 'engine', 'diary', 'experiments', 'about']
+  const nav = [...(NL && t.nav.newsletter ? ['newsletter'] : []), 'questions', 'engine', 'diary', 'experiments', 'about']
     .map((id) => {
       const current = sub === PAGES[id] || (id === 'questions' && sub.startsWith('questions/'));
       return `<li><a class="nav__link" href="${link(id)}"${current ? ' aria-current="page"' : ''}>${esc(t.nav[id])}</a></li>`;
@@ -178,6 +218,7 @@ ${main({ t, lang, to, link, root })}
         <h3>${esc(t.footer.lab)}</h3>
         <ul>
           <li><a href="${link('about')}">${esc(t.footer.charter)}</a></li>
+          ${NL && t.newsletter ? `<li><a href="${link('newsletter')}">${esc(t.nav.newsletter)}</a></li>` : ''}
           <li><a href="${link('about')}#privacy">${esc(t.footer.privacy)}</a></li>
           ${SUPPORT_URL && t.support ? `<li><a href="${link('support')}">${esc(t.footer.support)}</a></li>` : ''}
           <li><a href="${to(prefix(lang) + 'feed.xml')}">${esc(t.footer.feed)}</a></li>
@@ -194,7 +235,8 @@ ${main({ t, lang, to, link, root })}
     <div class="site-footer__bottom"><span>${esc(t.footer.rights)}</span><span>${esc(t.footer.promise)}</span></div>
   </div>
 </footer>
-${scripts.map((s) => `<script src="${to('assets/js/' + s)}" defer></script>`).join('\n')}
+${NL && t.newsletter && sub !== PAGES.newsletter ? popup(t.newsletter) : ''}
+${(NL && t.newsletter ? [...scripts, 'newsletter.js'] : scripts).map((s) => `<script src="${to('assets/js/' + s)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -218,6 +260,37 @@ const sectionHead = ({ eyebrow, title, intro }) => `<div class="section__head">
     </div>`;
 
 // ---------- pages ----------
+
+// FS-style pieces: a quiet pop-up with a faint close mark, a full-width band, and a slim strip.
+function popup(n) {
+  const p = n.popup;
+  return `<div class="nlpop" data-nl-pop hidden>
+  <div class="nlpop__backdrop" data-nl-close></div>
+  <div class="nlpop__dialog" role="dialog" aria-modal="true" aria-labelledby="nlpop-title">
+    <button class="nlpop__close" type="button" aria-label="${esc(p.close)}" data-nl-close>${CLOSE_X}</button>
+    <h2 class="nlpop__title" id="nlpop-title">${esc(p.title)}</h2>
+    ${p.lines.map((x) => `<p class="nlpop__line">${esc(x)}</p>`).join('')}
+    ${signupForm(n.form, { id: 'nlpop-email', variant: 'stack', button: p.button })}
+    <p class="nlpop__note">${esc(p.note)}</p>
+  </div>
+</div>`;
+}
+
+function nlBand(n, id) {
+  const b = n.band;
+  return `<section class="nlband">
+  <div class="container nlband__inner">
+    <div>
+      <p class="eyebrow">${esc(b.eyebrow)}</p>
+      <h2 class="nlband__title">${esc(b.title)}</h2>
+    </div>
+    <div>
+      ${signupForm(n.form, { id, variant: 'inline' })}
+      <p class="nlband__note">${esc(b.note)}</p>
+    </div>
+  </div>
+</section>`;
+}
 
 function home(lang) {
   const t = L[lang];
@@ -250,6 +323,18 @@ function home(lang) {
     </div>
   </div>
 </section>
+${NL && t.newsletter ? `<section class="nlstrip">
+  <div class="container nlstrip__inner">
+    <div>
+      <h2 class="nlstrip__title">${esc(t.newsletter.strip.title)}</h2>
+      <p class="nlstrip__text">${esc(t.newsletter.strip.text)}</p>
+    </div>
+    <div>
+      ${signupForm(t.newsletter.form, { id: 'strip-email', variant: 'inline' })}
+      <p class="nlstrip__note"><strong>${esc(t.newsletter.strip.noteLead)}</strong> ${esc(t.newsletter.strip.note)}</p>
+    </div>
+  </div>
+</section>` : ''}
 
 <section class="section" id="this-week">
   <div class="container">
@@ -351,7 +436,7 @@ function home(lang) {
   </div>
 </section>
 
-<section class="follow">
+${NL && t.newsletter ? nlBand(t.newsletter, 'follow-email') : `<section class="follow">
   <div class="container follow__inner">
     <div>
       <p class="eyebrow">${esc(h.follow.eyebrow)}</p>
@@ -363,7 +448,7 @@ function home(lang) {
       <a class="btn btn--ghost" href="mailto:${EMAIL}">${EMAIL}</a>
     </div>
   </div>
-</section>`,
+</section>`}`,
   });
 }
 
@@ -458,7 +543,8 @@ function cardPage(lang, n) {
       ${nextQ ? `<a class="link-arrow" href="${hasCard(nextQ.n) ? link('questions') + pad2(nextQ.n) + '/' : link('questions') + '#q' + pad2(nextQ.n)}" style="color:var(--muted)">${esc(t.card.next)}: Q${pad2(nextQ.n)} · ${fmtDate(nextQ.date, lang, 'short')} ${ARROW}</a>` : ''}
     </div>
   </div>
-</section>`,
+</section>
+${NL && t.newsletter ? nlBand(t.newsletter, 'card-email') : ''}`,
   });
 }
 
@@ -674,6 +760,124 @@ ${p.sections
   });
 }
 
+function newsletterPage(lang) {
+  const t = L[lang];
+  const n = t.newsletter;
+  const p = n.page;
+  return layout({
+    lang,
+    sub: PAGES.newsletter,
+    title: p.title,
+    description: p.description,
+    scripts: ['site.js'],
+    main: () => `<section class="nlpage">
+  <div class="container nlpage__inner">
+    <h1 class="nlpage__title">${esc(p.h1)}</h1>
+    <div class="nlpage__body">
+      <p class="nlpage__quote">${esc(p.quote)}</p>
+      ${p.body.map((x) => `<p>${esc(x)}</p>`).join('')}
+      ${signupForm(n.form, { id: 'page-email', variant: 'inline' })}
+      <p class="nlpage__ps">${esc(p.ps)}</p>
+    </div>
+  </div>
+</section>
+<section class="section section--line nlinside">
+  <div class="container">
+    <div class="split">
+      <h2 class="split__title">${esc(p.inside.title)}</h2>
+      <div class="split__body">
+        <ol class="nlinside__list">${p.inside.items.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ol>
+        <p class="note">${esc(p.inside.note)}</p>
+      </div>
+    </div>
+  </div>
+</section>`,
+  });
+}
+
+const letterPath = (l) => `${PAGES.letters}${pad2(l.n)}/`;
+const visibleLetters = () => LETTERS.filter((l) => process.env.LETTERS_PREVIEW === '1' || l.date <= TODAY).sort((a, b) => b.n - a.n);
+
+function lettersPage(lang) {
+  const t = L[lang];
+  const ls = visibleLetters();
+  return layout({
+    lang,
+    sub: PAGES.letters,
+    title: 'Letters · The Monday Question',
+    description: 'Every Monday, one question and one word, dug all the way down. The full letters go to subscribers.',
+    scripts: ['site.js'],
+    main: () => `<section class="nlpage">
+  <div class="container nlpage__inner">
+    <h1 class="nlpage__title">The Monday Question</h1>
+    <div class="nlpage__body">
+      <p>One question and one word, every Monday. Subscribers get each letter first, in their inbox. Four weeks later it opens here for everyone.</p>
+      ${[...new Set(ls.map((l) => l.date.slice(0, 4)))].map((y) => `<h2 class="letters__year">${y}</h2>
+      <ol class="letters__list">${ls.filter((l) => l.date.startsWith(y)).map((l) => `<li><a href="../${prefix(lang)}${letterPath(l)}"><span class="letters__no">No. ${l.n}</span> <strong>${esc(l.subject)}</strong> <span class="letters__meta">${esc(fmtDate(l.date, 'en'))} · the word: ${esc(l.word)}${letterIsOpen(l) ? '' : ' · subscribers first'}</span></a></li>`).join('')}</ol>`).join('')}
+      ${signupForm(t.newsletter.form, { id: 'letter-email', variant: 'inline' })}
+    </div>
+  </div>
+</section>`,
+  });
+}
+
+function letterTeaserPage(lang, l) {
+  const t = L[lang];
+  const q = questions.find((x) => x.n === l.question);
+  return layout({
+    lang,
+    sub: letterPath(l),
+    title: `${l.subject} · The Monday Question No. ${l.n}`,
+    description: l.teaser[0],
+    scripts: ['site.js'],
+    ogType: 'article',
+    main: () => `<section class="nlpage letter">
+  <div class="container nlpage__inner">
+    <p class="letter__kicker">The Monday Question · No. ${l.n} · ${esc(fmtDate(l.date, 'en'))}</p>
+    <h1 class="nlpage__title">${esc(l.subject)}</h1>
+    <div class="nlpage__body">
+      ${q ? `<p class="letter__q">This week's question: ${esc(q.en || q.text || '')}</p>` : ''}
+      ${letterIsOpen(l) ? `<div class="letter__full">${mdToHtml(letterBody(l))}</div>
+      <div class="letter__gate">
+        <p><strong>This letter reached subscribers four weeks before it appeared here.</strong> Get the next one on Monday morning.</p>
+        ${signupForm(t.newsletter.form, { id: 'letter-email', variant: 'inline' })}
+      </div>` : `<div class="letter__teaser">${l.teaser.map((x) => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('')}</div>
+      <div class="letter__gate">
+        <p><strong>The rest of this letter went to subscribers on ${esc(fmtDate(l.date, 'en'))}.</strong> It opens here for everyone on ${esc(fmtDate(addDays(l.date, LETTER_OPEN_DAYS), 'en'))}.</p>
+        <p>Inside: ${l.inside.map(esc).join(' · ')}.</p>
+        <p>Subscribe and next Monday's letter arrives in your inbox. Free. One email a week.</p>
+        ${signupForm(t.newsletter.form, { id: 'letter-email', variant: 'inline' })}
+      </div>`}
+      <p><a href="../../${prefix(lang)}${PAGES.letters}">All letters</a></p>
+    </div>
+  </div>
+</section>`,
+  });
+}
+
+// Where Kit sends people after they sign up (thanks) and after they click the confirm link (confirmed).
+function nlNotePage(lang, key) {
+  const t = L[lang];
+  const p = t.newsletter[key];
+  const sub = key === 'thanks' ? PAGES.nlThanks : PAGES.nlConfirmed;
+  return layout({
+    lang,
+    sub,
+    title: p.title,
+    description: p.title,
+    scripts: ['site.js'],
+    main: () => `<section class="nlpage">
+  <div class="container nlpage__inner">
+    <h1 class="nlpage__title">${esc(p.h1)}</h1>
+    <div class="nlpage__body">
+      ${p.body.map((x) => `<p>${esc(x)}</p>`).join('')}
+      <p><a href="../../${prefix(lang)}${PAGES.questions}">${esc(p.link)}</a></p>
+    </div>
+  </div>
+</section>`,
+  });
+}
+
 function supportPage(lang) {
   const t = L[lang];
   const p = t.support;
@@ -789,6 +993,15 @@ for (const lang of LANGS) {
   add(PAGES.experiments, experimentsPage(lang));
   add(PAGES.about, aboutPage(lang));
   if (SUPPORT_URL && L[lang].support) add(PAGES.support, supportPage(lang));
+  if (NL && L[lang].newsletter) {
+    add(PAGES.newsletter, newsletterPage(lang));
+    add(PAGES.nlThanks, nlNotePage(lang, 'thanks'));
+    add(PAGES.nlConfirmed, nlNotePage(lang, 'confirmed'));
+    if (lang === 'en' && visibleLetters().length) {
+      add(PAGES.letters, lettersPage(lang));
+      for (const l of visibleLetters()) add(letterPath(l), letterTeaserPage(lang, l));
+    }
+  }
   write(p + 'feed.xml', feed(lang));
 }
 

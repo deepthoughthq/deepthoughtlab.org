@@ -1,0 +1,15 @@
+[
+  {
+    "n": 1,
+    "date": "2027-01-04",
+    "subject": "What do you actually know?",
+    "word": "know",
+    "question": 5,
+    "teaser": [
+      "Before anything else, four questions. Don't answer them. Just notice what happens inside you.",
+      "What happens after we die?\nIs anyone else out there?\nWhere does the universe end?\nHow many more dinners will you have with your parents?",
+      "Some of these you believe. Some you hope. One you would rather not count. Very few you actually know."
+    ],
+    "inside": ["A smell outside a Korean barbecue place", "A small quiz: what is 0! ?", "Seven languages, one root", "Five levels of knowing", "One page to write this week"]
+  }
+]

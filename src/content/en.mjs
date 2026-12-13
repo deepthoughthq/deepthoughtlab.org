@@ -9,7 +9,7 @@ export default {
     description:
       'Deep Thought Lab is an independent lab that studies the practice of asking better questions. One question every Monday, open experiments, and free tools.',
   },
-  nav: { questions: 'Questions', engine: 'Engine', diary: 'Diary', experiments: 'Experiments', about: 'About' },
+  nav: { newsletter: 'Newsletter', questions: 'Questions', engine: 'Engine', diary: 'Diary', experiments: 'Experiments', about: 'About' },
   ui: {
     skip: 'Skip to content',
     menu: 'Menu',
@@ -435,6 +435,78 @@ export default {
     },
   },
 
+  // Used only when NEWSLETTER_ACTION is set at build time.
+  newsletter: {
+    form: {
+      label: 'Your email address',
+      placeholder: 'Your email address',
+      button: 'Send me the Monday question',
+    },
+    popup: {
+      close: 'Close',
+      title: 'A three-minute read. A better question.',
+      lines: [
+        'Join the lab’s Monday letter.',
+        'Every Monday, one question to help you think for yourself, notice what matters, and decide what is yours.',
+        '3 minutes to read. A question to keep for life.',
+      ],
+      button: 'Send me the free letter',
+      note: 'No spam. No ads.',
+    },
+    strip: {
+      title: 'Start your week with a better question.',
+      text: 'One question every Monday, in about three minutes. Written by Quinn Wren.',
+      noteLead: 'First letter:',
+      note: 'Monday, 4 January 2027.',
+    },
+    band: {
+      eyebrow: 'Keep asking',
+      title: 'Get next Monday’s question in your inbox.',
+      note: 'Free. No ads, no spam. Leave with one click.',
+    },
+    page: {
+      title: 'The Monday Question · Deep Thought Lab',
+      description: 'One question every Monday, in about three minutes: why it matters, a better way to ask it, and one small experiment. Free.',
+      h1: 'One better question, in three minutes a week. For free.',
+      quote: '“Answers are everywhere. Good questions are rare.”',
+      body: [
+        'Every Monday, Quinn Wren sends one question from the lab’s notebook: why it matters, a better way to ask it, and one small experiment to try that week.',
+        'It is free and takes about three minutes to read. The first letter goes out on Monday, 4 January 2027.',
+      ],
+      ps: 'P.S. No spam. No ads. No hot takes. Just one question you can use.',
+      inside: {
+        title: 'What each letter holds.',
+        items: [
+          ['The question', 'One line. The same question for everyone that week.'],
+          ['Why this question', 'A few sentences on why it is worth your time now.'],
+          ['Ask it better', 'The question, rewritten so it opens more than it closes.'],
+          ['Try this week', 'One small experiment. Five minutes, most days.'],
+          ['A note from Quinn', 'A short paragraph from the lab’s notebook.'],
+          ['Your reply', 'One line back, if you like. Every reply is read.'],
+        ],
+        note: 'Unsubscribe from any letter with one click. Your address is used for this letter and nothing else.',
+      },
+    },
+    thanks: {
+      title: 'Check your inbox · Deep Thought Lab',
+      h1: 'One more step: check your inbox.',
+      body: [
+        'We just sent you a short email. Open it and tap the button to confirm, and you are in.',
+        'Can’t find it? Look in Promotions or Spam, and move it to your inbox so Monday’s letter lands where you will see it.',
+      ],
+      link: 'Meanwhile, read the questions so far →',
+    },
+    confirmed: {
+      title: 'You’re in · Deep Thought Lab',
+      h1: 'You’re in. See you on Monday.',
+      body: [
+        'Your first letter arrives on Monday, 4 January 2027: one question, about three minutes to read.',
+        'Reply to any letter if a question stays with you. Quinn reads every reply.',
+      ],
+      link: 'Until then, read the questions so far →',
+    },
+  },
+
   support: {
     title: 'Support the lab · Deep Thought Lab',
     description: 'Everything at Deep Thought Lab is free. If it helped you, you can help keep it that way with a one-time gift.',
@@ -504,6 +576,7 @@ export default {
         body: [
           'This site sets no cookies, runs no analytics and loads nothing from third parties. The Question Engine and the Diary save what you enter, and the light or dark choice you make, in your own browser only, and you can clear it at any time.',
           'The site is served by GitHub Pages, which, like any web host, may log technical details such as IP addresses for security purposes.',
+          'The Monday Question is sent with Kit. When you sign up, your email address goes to Kit and is used for this letter and nothing else. Like most email services, Kit counts whether each email is opened and which links are clicked. We look at those counts only to learn whether the letter is useful. We never sell or share your address, and you can leave with one click from any letter. The sign-up box that appears on this site remembers, in your browser only, that you have already seen it.',
         ],
       },
       {

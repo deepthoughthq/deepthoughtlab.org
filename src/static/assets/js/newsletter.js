@@ -29,9 +29,12 @@
     pop.hidden = false;
     requestAnimationFrame(function () { pop.classList.add('is-open'); });
     var input = pop.querySelector('input[type=email]');
-    if (input) input.focus({ preventScroll: true });
+    // On phones the sign-up rises from the bottom as a sheet; do not pop the keyboard open.
+    if (sheet()) { pop.querySelector('.nlpop__dialog').setAttribute('aria-modal', 'false'); }
+    else if (input) input.focus({ preventScroll: true });
     d.addEventListener('keydown', onKey);
   }
+  function sheet() { return window.matchMedia('(max-width: 640px)').matches; }
   function close() {
     pop.classList.remove('is-open'); pop.hidden = true;
     set(KEY_CLOSED, String(Date.now()));
@@ -48,6 +51,22 @@
     }
   }
   Array.prototype.forEach.call(pop.querySelectorAll('[data-nl-close]'), function (b) { b.addEventListener('click', close); });
+
+  // Swipe the sheet down to close it (phones).
+  var dlg = pop.querySelector('.nlpop__dialog'), y0 = null, dy = 0;
+  dlg.addEventListener('touchstart', function (e) {
+    if (!sheet() || e.target.closest('input, button')) return;
+    y0 = e.touches[0].clientY; dy = 0; dlg.style.transition = 'none';
+  }, { passive: true });
+  dlg.addEventListener('touchmove', function (e) {
+    if (y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0); dlg.style.transform = 'translateY(' + dy + 'px)';
+  }, { passive: true });
+  dlg.addEventListener('touchend', function () {
+    if (y0 === null) return;
+    dlg.style.transition = ''; dlg.style.transform = ''; y0 = null;
+    if (dy > 80) close();
+  });
 
   if (force) { open(); return; }
   window.addEventListener('scroll', function () {

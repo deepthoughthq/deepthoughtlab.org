@@ -267,11 +267,13 @@ function popup(n) {
   return `<div class="nlpop" data-nl-pop hidden>
   <div class="nlpop__backdrop" data-nl-close></div>
   <div class="nlpop__dialog" role="dialog" aria-modal="true" aria-labelledby="nlpop-title">
+    <span class="nlpop__grip" aria-hidden="true"></span>
     <button class="nlpop__close" type="button" aria-label="${esc(p.close)}" data-nl-close>${CLOSE_X}</button>
     <h2 class="nlpop__title" id="nlpop-title">${esc(p.title)}</h2>
     ${p.lines.map((x) => `<p class="nlpop__line">${esc(x)}</p>`).join('')}
     ${signupForm(n.form, { id: 'nlpop-email', variant: 'stack', button: p.button })}
     <p class="nlpop__note">${esc(p.note)}</p>
+    <button class="nlpop__later" type="button" data-nl-close>${esc(p.later || 'Not now')}</button>
   </div>
 </div>`;
 }

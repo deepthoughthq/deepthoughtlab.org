@@ -451,6 +451,7 @@ export default {
         'A few minutes to read. A question to keep for life.',
       ],
       button: 'Send me the free letter',
+      later: 'Not now',
       note: 'No spam. No ads.',
     },
     strip: {

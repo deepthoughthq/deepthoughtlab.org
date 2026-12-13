@@ -822,3 +822,25 @@ textarea.field { min-height: 108px; font-family: var(--font-serif); font-size: 1
 .letter__full blockquote{margin:0 0 22px;padding-left:18px;border-left:3px solid var(--line);font-style:italic}
 .letter__full cite{display:block;font-style:normal;font-size:17px;color:var(--muted)}
 .letter__full ul{font-size:16px;color:var(--muted)}
+
+/* Pop-up on phones: a bottom sheet (like ride-hailing and app prompts), small, page stays visible and usable. */
+.nlpop__grip, .nlpop__later { display: none; }
+@media (max-width: 640px) {
+  .nlpop { place-items: end stretch; padding: 0; pointer-events: none; }
+  .nlpop__backdrop { background: rgba(13, 19, 18, 0.18); backdrop-filter: none; pointer-events: none; }
+  .nlpop__dialog {
+    pointer-events: auto; position: relative; width: 100%; max-width: none; margin: 0;
+    border-radius: 22px 22px 0 0; padding: 12px 22px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.22); transition: transform 0.2s ease-out;
+  }
+  .nlpop.is-open .nlpop__dialog { animation: nlpop-sheet 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes nlpop-sheet { from { transform: translateY(100%); } to { transform: none; } }
+  .nlpop__grip { display: block; width: 40px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 14px; }
+  .nlpop__close { display: none; }
+  .nlpop__title { font-size: 1.5rem; padding-right: 0; text-align: center; max-width: none; }
+  .nlpop__line { display: none; }
+  .nlpop .nlform { margin-top: 16px; }
+  .nlpop__note { margin-top: 8px; font-size: 0.85rem; }
+  .nlpop__later { display: block; margin: 6px auto 0; padding: 8px 12px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) { .nlpop.is-open .nlpop__dialog { animation: none; } }

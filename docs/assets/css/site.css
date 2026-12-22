@@ -858,3 +858,7 @@ textarea.field { min-height: 108px; font-family: var(--font-serif); font-size: 1
 .conv__watch span{display:block;font-family:var(--font-sans);font-size:.72em;opacity:.75}
 .conv__btns{display:flex;flex-wrap:wrap;gap:10px;font-family:var(--font-sans)}
 .conv__src{font-family:var(--font-sans);font-size:.72em;line-height:1.55}
+.conv__pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.2em 0 .3em}
+.conv__pics figure{margin:0}
+.conv__pics img{display:block;width:100%;height:auto;border-radius:4px}
+.conv__pics figcaption{font-family:var(--font-sans);font-size:.56em;line-height:1.45;opacity:.7;margin-top:.5em}

@@ -808,6 +808,7 @@ textarea.field { min-height: 108px; font-family: var(--font-serif); font-size: 1
 /* letters: teaser + subscriber gate */
 .letter__kicker{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#1b5e4b);margin:0 0 8px}
 .letter__q{font-style:italic}
+.letter__full p:has(> strong:first-child + br){font-family:var(--font-serif);font-size:1.3em;line-height:1.45;color:var(--accent,#1b5e4b);text-align:center;text-wrap:balance;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 8px;margin:28px 0}
 .letter__teaser{position:relative}
 .letter__teaser::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(246,244,238,0),var(--paper,#f6f4ee))}
 .letter__gate{border-top:1px solid rgba(21,25,26,.15);padding-top:22px;margin-top:6px}

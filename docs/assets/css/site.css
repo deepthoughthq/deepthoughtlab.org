@@ -845,3 +845,16 @@ textarea.field { min-height: 108px; font-family: var(--font-serif); font-size: 1
   .nlpop__later { display: block; margin: 6px auto 0; padding: 8px 12px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) { .nlpop.is-open .nlpop__dialog { animation: none; } }
+/* Open Conversations */
+.conv h2{font-family:var(--font-serif);font-weight:400;font-size:1.45em;line-height:1.2;margin:1.8em 0 .5em}
+.conv__lead{font-size:1.1em}
+.conv__talk{border-left:2px solid var(--accent);padding:.2em 0 .2em 1em;margin:1em 0}
+.conv__talk p{margin:0 0 .7em}
+.conv__who{display:block;font-family:var(--font-sans);font-size:.62em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.conv__small{font-family:var(--font-sans);font-size:.72em;line-height:1.5;opacity:.75}
+.conv ol,.conv ul{padding-left:1.2em;margin:.6em 0}
+.conv ol{list-style:decimal}.conv ul{list-style:disc}
+.conv li{margin:.45em 0}
+.conv__watch span{display:block;font-family:var(--font-sans);font-size:.72em;opacity:.75}
+.conv__btns{display:flex;flex-wrap:wrap;gap:10px;font-family:var(--font-sans)}
+.conv__src{font-family:var(--font-sans);font-size:.72em;line-height:1.55}

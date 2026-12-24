@@ -90,13 +90,33 @@
 <p>One way to turn the question, if you want to try it: not “Why did this happen to me?” but “What has this let me understand about other people?”</p>
 
 <h2>Tell us what you think</h2>
-<p>Write to us. A few lines are plenty. Agree, disagree, or not sure yet.</p>
-<p class="conv__btns">
-  <a class="btn btn--primary btn--small" href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201%3A%20I%20agree">I agree</a>
-  <a class="btn btn--ghost btn--small" href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201%3A%20I%20disagree">I disagree</a>
-  <a class="btn btn--ghost btn--small" href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201%3A%20Not%20sure">Not sure</a>
+<div data-conv="grateful-for-all-of-it">
+<p>Agree, disagree, or not sure yet. Pick one, then add a few words if you like. No account needed.</p>
+<p class="conv__btns" role="group" aria-label="Your answer">
+  <a class="btn btn--ghost btn--small" data-stance="agree" href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201%3A%20I%20agree">I agree</a>
+  <a class="btn btn--ghost btn--small" data-stance="disagree" href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201%3A%20I%20disagree">I disagree</a>
+  <a class="btn btn--ghost btn--small" data-stance="unsure" href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201%3A%20Not%20sure">Not sure</a>
 </p>
-<p class="conv__small">Each button opens an email to hello@deepthoughtlab.org. We read every reply. If we ever share one, it will be without your name and only if you say yes.</p>
+<p class="conv__small" data-nojs>Each button opens an email to hello@deepthoughtlab.org. We read every reply.</p>
+<div data-js hidden>
+  <p class="conv__small" data-tally aria-live="polite"></p>
+  <form class="conv__form" hidden>
+    <label for="conv-text" data-ask>What do you think?</label>
+    <textarea class="field" id="conv-text" name="text" rows="5" maxlength="1500" required aria-describedby="conv-rules"></textarea>
+    <label for="conv-name">Name or nickname (optional)</label>
+    <input class="field" id="conv-name" name="name" maxlength="40" autocomplete="nickname">
+    <div class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="conv__small" id="conv-rules">Speak from your own life. Question the idea, not the person. Leave out other people's names. We read every reply first, and the ones we publish appear below for anyone to read. If you would rather keep it between us, <a href="mailto:hello@deepthoughtlab.org?subject=Open%20Conversation%201">write by email</a>.</p>
+    <button class="btn btn--primary btn--small" type="submit">Send</button>
+  </form>
+  <p class="conv__status" data-status role="status"></p>
+  <p class="conv__small" data-next hidden>To hear about the next conversation, <a href="../../newsletter/">join The Monday Question</a>.</p>
+  <h3 class="conv__h3">What others wrote</h3>
+  <p class="conv__small" data-empty>No replies here yet. Yours could be the first.</p>
+  <ul class="conv__replies" data-list></ul>
+</div>
+<p class="conv__small">If you are having a hard time right now, <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a> lists free, confidential support in many countries.</p>
+</div>
 
 <h2>Sources</h2>
 <ul class="conv__src">
@@ -162,6 +182,7 @@
   </div>
 </div>
 <script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/conversation.js" defer></script>
 <script src="../../assets/js/newsletter.js" defer></script>
 </body>
 </html>

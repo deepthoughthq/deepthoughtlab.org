@@ -862,3 +862,18 @@ textarea.field { min-height: 108px; font-family: var(--font-serif); font-size: 1
 .conv__pics figure{margin:0}
 .conv__pics img{display:block;width:100%;height:auto;border-radius:4px}
 .conv__pics figcaption{font-family:var(--font-sans);font-size:.56em;line-height:1.45;opacity:.7;margin-top:.5em}
+
+.conv__btns button:disabled{opacity:.6;cursor:default}
+.conv__form{font-family:var(--font-sans);font-size:1rem;margin-top:1.2em}
+.conv__form[hidden]{display:none}
+.conv__form label{display:block;font-weight:600;margin-top:1.1em}
+.conv__form .field{margin-top:.4em;font-family:var(--font-sans);font-size:1.0625rem;line-height:1.55;letter-spacing:0}
+.conv__form .conv__small{font-size:.94em;margin:1em 0}
+.conv__status{font-family:var(--font-sans);font-size:1rem;color:var(--accent)}
+.conv__h3{font-family:var(--font-serif);font-weight:400;font-size:1.15em;margin:1.6em 0 .3em}
+.nlpage__body .conv__replies{list-style:none;padding:0}
+.conv__reply{border-top:1px solid var(--line);padding:1em 0}
+.conv__reply p{white-space:pre-line;overflow-wrap:anywhere;margin:.3em 0}
+.conv__by{font-family:var(--font-sans);font-size:.72em;color:var(--muted)}
+.conv__form ~ .conv__status:empty{display:none}
+.nlpage__body .conv__btns + [data-js],.nlpage__body [data-tally]:not(:empty){margin-top:.8em}

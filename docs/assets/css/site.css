@@ -877,3 +877,6 @@ textarea.field { min-height: 108px; font-family: var(--font-serif); font-size: 1
 .conv__by{font-family:var(--font-sans);font-size:.72em;color:var(--muted)}
 .conv__form ~ .conv__status:empty{display:none}
 .nlpage__body .conv__btns + [data-js],.nlpage__body [data-tally]:not(:empty){margin-top:.8em}
+.nlpage__body .letters__list{list-style:none;padding:0}
+@media (min-width:861px) and (max-width:960px){.nav__link{padding-inline:8px;font-size:.875rem}}
+.letters__list .conv__small a{display:inline;text-decoration:underline;text-underline-offset:3px}
